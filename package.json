@@ -1,0 +1,32 @@
+{
+  "name": "design-system-factory",
+  "version": "1.0.0",
+  "description": "AI 原生设计系统工厂 — Claude Code Skill 三件套：交互式设计访谈 → 可视化预览 → 设计宪法生成",
+  "keywords": [
+    "claude-code",
+    "skill",
+    "design-system",
+    "tailwindcss",
+    "shadcn-ui",
+    "vibe-coding",
+    "ai-native",
+    "frontend",
+    "design-tokens"
+  ],
+  "homepage": "https://github.com/l17396917969-cell/design-system-factory#readme",
+  "bugs": "https://github.com/l17396917969-cell/design-system-factory/issues",
+  "repository": "l17396917969-cell/design-system-factory",
+  "license": "MIT",
+  "author": "luisliu",
+  "type": "module",
+  "bin": {
+    "design-system-factory": "./bin/install.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "design-templates/",
+    "preview/",
+    "evals/"
+  ]
+}

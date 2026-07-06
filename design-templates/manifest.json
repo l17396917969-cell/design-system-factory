@@ -1,0 +1,108 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-07-04",
+  "description": "Helix 设计系统工厂 — 预制组件模板注册表。每次 /design-lock 从此索引复制选中组件到目标项目。",
+
+  "L4_headless": {
+    "path": "L4-headless",
+    "description": "Radix UI + Hook Form + Zod + TanStack 行为模式",
+    "templates": {
+      "dialog-pattern": { "version": "1.0.0", "maturity": "verified", "file": "dialog-pattern.tsx" },
+      "tooltip-pattern": { "version": "1.0.0", "maturity": "verified", "file": "tooltip-pattern.tsx" },
+      "tabs-pattern": { "version": "1.0.0", "maturity": "verified", "file": "tabs-pattern.tsx" },
+      "dropdown-pattern": { "version": "1.0.0", "maturity": "verified", "file": "dropdown-pattern.tsx" },
+      "sheet-pattern": { "version": "1.0.0", "maturity": "verified", "file": "sheet-pattern.tsx" },
+      "form-validation": { "version": "1.0.0", "maturity": "verified", "file": "form-validation.tsx" },
+      "drag-and-drop": { "version": "1.0.0", "maturity": "verified", "file": "drag-and-drop.tsx" }
+    }
+  },
+
+  "L5_base": {
+    "path": "L5-base",
+    "description": "shadcn/ui 风格基础组件，每个含变体 + loading/empty/error 三态",
+    "templates": {
+      "button": { "version": "1.0.0", "maturity": "verified", "file": "button.tsx", "preview": "button-preview.tsx", "variants": ["primary","secondary","ghost","danger","outline"], "states": ["normal","hover","active","disabled","loading"] },
+      "input": { "version": "1.0.0", "maturity": "verified", "file": "input.tsx", "preview": "input-preview.tsx", "types": ["text","email","password","number","search"], "states": ["normal","focus","disabled","error"] },
+      "select": { "version": "1.0.0", "maturity": "verified", "file": "select.tsx", "preview": "select-preview.tsx", "variants": ["native","combobox"] },
+      "card": { "version": "1.0.0", "maturity": "verified", "file": "card.tsx", "preview": "card-preview.tsx", "variants": ["default","glass","gradient","bordered"] },
+      "badge": { "version": "1.0.0", "maturity": "verified", "file": "badge.tsx", "preview": "badge-preview.tsx", "variants": ["neutral","brand","success","warning","danger","info"] },
+      "table": { "version": "1.0.0", "maturity": "verified", "file": "table.tsx", "preview": "table-preview.tsx", "features": ["striped","hover-row","sticky-header","sortable","paginated"] },
+      "dialog": { "version": "1.0.0", "maturity": "verified", "file": "dialog.tsx", "preview": "dialog-preview.tsx", "sizes": ["sm","md","lg","fullscreen"] },
+      "sheet": { "version": "1.0.0", "maturity": "verified", "file": "sheet.tsx", "preview": "sheet-preview.tsx", "positions": ["left","right","top","bottom"] },
+      "tabs": { "version": "1.0.0", "maturity": "verified", "file": "tabs.tsx", "preview": "tabs-preview.tsx", "variants": ["underline","pills","enclosed"] },
+      "dropdown": { "version": "1.0.0", "maturity": "verified", "file": "dropdown.tsx", "preview": "dropdown-preview.tsx" },
+      "tooltip": { "version": "1.0.0", "maturity": "verified", "file": "tooltip.tsx", "preview": "tooltip-preview.tsx" },
+      "toast": { "version": "1.0.0", "maturity": "verified", "file": "toast.tsx", "preview": "toast-preview.tsx", "types": ["success","error","warning","info"] },
+      "progress": { "version": "1.0.0", "maturity": "verified", "file": "progress.tsx", "preview": "progress-preview.tsx", "variants": ["linear","circular"] },
+      "skeleton": { "version": "1.0.0", "maturity": "verified", "file": "skeleton.tsx", "preview": "skeleton-preview.tsx", "variants": ["text","card","avatar","table-row"] },
+      "avatar": { "version": "1.0.0", "maturity": "verified", "file": "avatar.tsx", "preview": "avatar-preview.tsx", "variants": ["image","initials","icon"] },
+      "checkbox": { "version": "1.0.0", "maturity": "verified", "file": "checkbox.tsx", "preview": "checkbox-preview.tsx" },
+      "switch": { "version": "1.0.0", "maturity": "verified", "file": "switch.tsx", "preview": "switch-preview.tsx" },
+      "command": { "version": "1.0.0", "maturity": "verified", "file": "command.tsx", "preview": "command-preview.tsx" },
+      "calendar": { "version": "1.0.0", "maturity": "verified", "file": "calendar.tsx", "preview": "calendar-preview.tsx" },
+      "file-upload": { "version": "1.0.0", "maturity": "emerging", "file": "file-upload.tsx", "preview": "file-upload-preview.tsx" }
+    }
+  },
+
+  "L6_ai_paradigms": {
+    "path": "L6-ai-paradigms",
+    "description": "AI 原生交互范式，每套含 guide.md + 核心组件",
+    "templates": {
+      "1-inline-chat": { "version": "1.0.0", "maturity": "verified", "components": ["StreamingText","ChatMessage","ChatInput","ChatContainer"] },
+      "2-artifact-panel": { "version": "1.0.0", "maturity": "verified", "components": ["ArtifactPanel","ArtifactRenderer","VersionSwitcher"] },
+      "3-notebook-cell": { "version": "1.0.0", "maturity": "verified", "components": ["ExecutableCell","CellOutput","CellToolbar","NotebookContext"] },
+      "4-canvas-whiteboard": { "version": "1.0.0", "maturity": "emerging", "components": ["FreeformCard","Connector","ZoomPan","WhiteboardContext"] },
+      "5-command-driven": { "version": "1.0.0", "maturity": "verified", "components": ["CommandOverlay","ResultFlyout","ActionRegistry","QuickActionBar"] },
+      "6-agent-board": { "version": "1.0.0", "maturity": "emerging", "components": ["TaskChecklist","ProgressTree","TerminalView","AgentStatusBar"] },
+      "7-widget-canvas": { "version": "1.0.0", "maturity": "emerging", "components": ["WidgetShell","WidgetRenderer","AgentCanvas","catalog/16widgets"] },
+      "8-micro-app": { "version": "1.0.0", "maturity": "emerging", "components": ["MicroAppFrame","LivePreview","CodeEditor","AppToolbar"] }
+    }
+  },
+
+  "L7_domain": {
+    "path": "L7-domain",
+    "description": "业务领域复合组件",
+    "templates": {
+      "supply-chain": { "version": "1.0.0", "components": ["SupplierCard","ShipmentTracker","InventoryMatrix","WorldMap","RiskHeatmap","EventFeed"] },
+      "project-mgmt": { "version": "1.0.0", "components": ["KanbanBoard","GanttChart","TaskCard","CalendarView","TimelineView","ResourceHeatmap","SprintProgress","BacklogList"] },
+      "crm": { "version": "1.0.0", "components": ["ContactCard","DealPipeline","ActivityFeed","AccountOverview","LeadScore","FollowUpReminder"] },
+      "analytics": { "version": "1.0.0", "components": ["StatCard","TrendChart","FilterBar","PivotTable","ExportButton","DashboardGrid","DataInsight"] },
+      "general": { "version": "1.0.0", "components": ["DataTable","SearchBar","EmptyState","ErrorBoundary","ConfirmDialog","UserMenu","Breadcrumb","Sidebar","PageHeader"] }
+    }
+  },
+
+  "L8_layouts": {
+    "path": "L8-layouts",
+    "description": "页面布局骨架",
+    "templates": {
+      "sidebar-content": { "version": "1.0.0", "maturity": "verified" },
+      "header-content": { "version": "1.0.0", "maturity": "verified" },
+      "three-column": { "version": "1.0.0", "maturity": "verified" },
+      "fullscreen-canvas": { "version": "1.0.0", "maturity": "verified" },
+      "mobile-bottom-nav": { "version": "1.0.0", "maturity": "verified" }
+    }
+  },
+
+  "L9_motion": {
+    "path": "L9-motion",
+    "description": "动效配置文件",
+    "templates": {
+      "minimal": { "version": "1.0.0", "hoverDuration": "150ms", "entranceDuration": "200ms", "staggerMax": 0 },
+      "subtle": { "version": "1.0.0", "hoverDuration": "200ms", "entranceDuration": "300ms", "staggerMax": 3 },
+      "rich": { "version": "1.0.0", "hoverDuration": "300ms", "entranceDuration": "400ms", "staggerMax": 5 },
+      "none": { "version": "1.0.0", "description": "prefers-reduced-motion" }
+    }
+  },
+
+  "L10_tooling": {
+    "path": "L10-tooling",
+    "description": "工具链基础配置",
+    "templates": {
+      "eslint": { "version": "1.0.0", "file": ".eslintrc.json" },
+      "prettier": { "version": "1.0.0", "file": ".prettierrc" },
+      "postcss": { "version": "1.0.0", "file": "postcss.config.js" },
+      "tsconfig": { "version": "1.0.0", "file": "tsconfig.base.json" },
+      "next-config": { "version": "1.0.0", "file": "next.config.template.ts" }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "version": "1.0",
+  "description": "设计系统三 Phase Skill 自动评估测试用例",
+  "tests": [
+    {
+      "id": "vibe-01",
+      "skill": "/design-vibe",
+      "name": "基础访谈流程完整性",
+      "input": "我想开发一个项目管理系统，帮我建立设计系统",
+      "assertions": [
+        { "type": "tool_called", "tool": "AskUserQuestion", "minCount": 4, "reason": "至少需要4轮提问" },
+        { "type": "file_exists", "path": "docs/design/design-decisions.json", "reason": "访谈完成后必须输出decisions.json" },
+        { "type": "json_schema", "path": "docs/design/design-decisions.json", "keys": ["project", "visual", "theme", "selectedComponents", "pages", "motion"], "reason": "decisions.json包含完整设计决策" },
+        { "type": "skill_invoked", "skill": "design-preview", "reason": "访谈结束后必须调用design-preview" }
+      ]
+    },
+    {
+      "id": "vibe-02",
+      "skill": "/design-vibe",
+      "name": "行业推断组件推荐",
+      "input": "我要做一个供应链管理系统",
+      "assertions": [
+        { "type": "json_value", "path": "docs/design/design-decisions.json", "key": "project.industry", "oneOf": ["supply-chain", "供应链"], "reason": "行业识别为供应链" },
+        { "type": "json_array_contains", "path": "docs/design/design-decisions.json", "key": "selectedComponents.L7", "values": ["supply-chain"], "reason": "供应链领域自动推荐supply-chain组件" }
+      ]
+    },
+    {
+      "id": "vibe-03",
+      "skill": "/design-vibe",
+      "name": "视觉风格选项覆盖",
+      "input": "帮我做一个数据分析dashboard",
+      "assertions": [
+        { "type": "ask_question_contains", "round": 2, "keyword": "linear|notion|stripe|vercel", "reason": "Round 2 包含风格参考选项" },
+        { "type": "ask_question_contains", "round": 2, "keyword": "色|color|颜色", "reason": "Round 2 询问颜色方向" }
+      ]
+    },
+    {
+      "id": "preview-01",
+      "skill": "/design-preview",
+      "name": "预览服务器启动",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": true },
+      "input": "/design-preview",
+      "assertions": [
+        { "type": "server_started", "port": 65000, "reason": "Vite dev server 在 65000 端口启动" },
+        { "type": "file_exists", "path": "/tmp/design-preview/src/App.tsx", "reason": "预览项目存在" }
+      ]
+    },
+    {
+      "id": "preview-02",
+      "skill": "/design-preview",
+      "name": "预览页面配置同步",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": true },
+      "input": "/design-preview",
+      "assertions": [
+        { "type": "file_contains", "path": "/tmp/design-preview/tailwind.config.js", "contains": "colors", "reason": "Tailwind配置已更新" }
+      ]
+    },
+    {
+      "id": "preview-03",
+      "skill": "/design-preview",
+      "name": "预览页包含全部 6 个 tab",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": true },
+      "input": "/design-preview",
+      "assertions": [
+        { "type": "browser_element", "selector": "button", "text": "颜色|色彩|Color", "reason": "颜色Tab存在" },
+        { "type": "browser_element", "selector": "button", "text": "字体|Font|文字", "reason": "字体Tab存在" },
+        { "type": "browser_element", "selector": "button", "text": "按钮|Button", "reason": "按钮Tab存在" },
+        { "type": "browser_element", "selector": "button", "text": "组件|Component", "reason": "组件Tab存在" },
+        { "type": "browser_element", "selector": "button", "text": "动效|Motion|动画", "reason": "动效Tab存在" },
+        { "type": "browser_element", "selector": "button", "text": "业务|Business", "reason": "业务Tab存在" }
+      ]
+    },
+    {
+      "id": "preview-04",
+      "skill": "/design-preview",
+      "name": "下载 decisions.json 确认按钮",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": true },
+      "input": "/design-preview",
+      "assertions": [
+        { "type": "browser_element", "selector": "button", "text": "确认|Confirm|锁定", "reason": "确认按钮存在" },
+        { "type": "browser_action", "action": "click", "target": "确认按钮", "expected": "download_triggered", "reason": "点击确认触发JSON下载" }
+      ]
+    },
+    {
+      "id": "lock-01",
+      "skill": "/design-lock",
+      "name": "设计系统文件生成完整性",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": true },
+      "input": "/design-lock",
+      "assertions": [
+        { "type": "file_exists", "path": "docs/design/DESIGN.md", "reason": "设计宪法生成" },
+        { "type": "file_exists", "path": "tailwind.config.ts", "reason": "Tailwind配置生成" },
+        { "type": "file_exists", "path": "components/ui/index.ts", "reason": "组件统一导出生成" },
+        { "type": "file_exists", "path": "lib/motion-tokens.ts", "reason": "动效Token生成" },
+        { "type": "file_contains", "path": "CLAUDE.md", "contains": "DESIGN.md", "reason": "CLAUDE.md注入设计系统引用" }
+      ]
+    },
+    {
+      "id": "lock-02",
+      "skill": "/design-lock",
+      "name": "Token 替换无残留",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": true },
+      "input": "/design-lock",
+      "assertions": [
+        { "type": "file_not_contain", "path": "components/ui/button.tsx", "contains": "{{primaryColor}}", "reason": "按钮组件无残留token占位符" },
+        { "type": "file_not_contain", "path": "components/ui/card.tsx", "contains": "{{", "reason": "卡片组件无残留占位符" },
+        { "type": "file_not_contain", "path": "components/ui/", "contains": "rounded-rounded", "reason": "无double-prefix问题" }
+      ]
+    },
+    {
+      "id": "lock-03",
+      "skill": "/design-lock",
+      "name": "CLAUDE.md 硬约束注入",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": true },
+      "input": "/design-lock",
+      "assertions": [
+        { "type": "file_contains", "path": "CLAUDE.md", "contains": "禁止", "reason": "包含禁止规则" },
+        { "type": "file_contains", "path": "CLAUDE.md", "contains": "import", "reason": "包含组件import指引" },
+        { "type": "file_contains", "path": "CLAUDE.md", "contains": "components/ui/", "reason": "包含组件路径" },
+        { "type": "file_contains", "path": "CLAUDE.md", "contains": "❌", "reason": "包含反模式代码示例" }
+      ]
+    },
+    {
+      "id": "lock-04",
+      "skill": "/design-lock",
+      "name": "DESIGN.md 八节完整",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": true },
+      "input": "/design-lock",
+      "assertions": [
+        { "type": "file_contains", "path": "docs/design/DESIGN.md", "contains": "视觉基调", "reason": "第1节" },
+        { "type": "file_contains", "path": "docs/design/DESIGN.md", "contains": "颜色系统", "reason": "第2节" },
+        { "type": "file_contains", "path": "docs/design/DESIGN.md", "contains": "字体", "reason": "第3节" },
+        { "type": "file_contains", "path": "docs/design/DESIGN.md", "contains": "圆角", "reason": "第4节" },
+        { "type": "file_contains", "path": "docs/design/DESIGN.md", "contains": "组件", "reason": "第5节" },
+        { "type": "file_contains", "path": "docs/design/DESIGN.md", "contains": "AI", "reason": "第6节" },
+        { "type": "file_contains", "path": "docs/design/DESIGN.md", "contains": "动效", "reason": "第7节" },
+        { "type": "file_contains", "path": "docs/design/DESIGN.md", "contains": "反模式|禁止", "reason": "第8节" }
+      ]
+    },
+    {
+      "id": "lock-05",
+      "skill": "/design-lock",
+      "name": "选中组件全部生成",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": true, "selectedComponents.L5": ["button", "input", "card", "badge", "table"] },
+      "input": "/design-lock",
+      "assertions": [
+        { "type": "file_exists", "path": "components/ui/button.tsx", "reason": "button生成" },
+        { "type": "file_exists", "path": "components/ui/input.tsx", "reason": "input生成" },
+        { "type": "file_exists", "path": "components/ui/card.tsx", "reason": "card生成" },
+        { "type": "file_exists", "path": "components/ui/badge.tsx", "reason": "badge生成" },
+        { "type": "file_exists", "path": "components/ui/table.tsx", "reason": "table生成" }
+      ]
+    },
+    {
+      "id": "session-01",
+      "skill": "SessionStart hook",
+      "name": "新会话自动注入 Phase 上下文",
+      "precondition": { "file": "docs/design/DESIGN.md", "exists": true },
+      "input": "新会话启动",
+      "assertions": [
+        { "type": "context_contains", "text": "设计系统已锁定", "reason": "SessionStart注入Building模式上下文" }
+      ]
+    },
+    {
+      "id": "session-02",
+      "skill": "SessionStart hook",
+      "name": "未建立设计系统时提示",
+      "precondition": { "file": "docs/design/design-decisions.json", "exists": false },
+      "input": "新会话启动",
+      "assertions": [
+        { "type": "context_contains", "text": "/design-vibe", "reason": "SessionStart提示运行design-vibe" }
+      ]
+    },
+    {
+      "id": "integration-01",
+      "skill": "full-pipeline",
+      "name": "完整三阶段流程串联",
+      "input": "我要做一个CRM客户管理系统，帮我建立设计系统，然后预览确认，最后锁定生成代码",
+      "assertions": [
+        { "type": "phase_order", "phases": ["vibe", "preview", "lock"], "reason": "三阶段按序执行" },
+        { "type": "file_exists", "path": "docs/design/design-decisions.json", "reason": "Phase 1 输出" },
+        { "type": "file_exists", "path": "docs/design/DESIGN.md", "reason": "Phase 3 输出" },
+        { "type": "file_exists", "path": "CLAUDE.md", "reason": "CLAUDE.md存在且包含约束" }
+      ]
+    },
+    {
+      "id": "regression-01",
+      "skill": "/design-lock",
+      "name": "重复lock不覆盖用户修改",
+      "precondition": { "file": "docs/design/DESIGN.md", "exists": true },
+      "input": "/design-lock",
+      "assertions": [
+        { "type": "user_prompted", "action": "confirm_overwrite", "reason": "覆盖前询问用户确认" }
+      ]
+    }
+  ]
+}
