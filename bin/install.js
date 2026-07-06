@@ -3,10 +3,11 @@
  * design-system-factory — Claude Code Skill 安装器
  *
  * 用法:
- *   npx design-system-factory              # 安装全部 skill 到 ~/.claude/skills/
- *   npx design-system-factory --templates  # 仅复制设计模板到当前项目
+ *   npx design-system-factory              # 安装全部到 ~/.claude/ (skills + 模板 + 预览)
+ *   npx design-system-factory --templates  # 仅复制设计模板 (~/.claude/design-templates/)
  *   npx design-system-factory --preview    # 仅启动预览 (Vite dev server)
- *   npx design-system-factory --dir <path> # 指定安装目录
+ *   npx design-system-factory --dir <path> # 模板安装到指定目录 (默认 ~/.claude/)
+ *   npx design-system-factory --help       # 显示帮助
  */
 
 import { cpSync, mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -19,18 +20,39 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const SKILLS_DIR = join(homedir(), ".claude", "skills");
 
-const args = process.argv.slice(2);
-const onlyTemplates = args.includes("--templates");
-const onlyPreview = args.includes("--preview");
-const dirIndex = args.indexOf("--dir");
-const targetDir = dirIndex >= 0 ? args[dirIndex + 1] : process.cwd();
-
 // ── Color helpers ──
 const c = { reset: "\x1b[0m", green: "\x1b[32m", blue: "\x1b[34m", yellow: "\x1b[33m", dim: "\x1b[2m", bold: "\x1b[1m" };
 
 function log(msg) { console.log(msg); }
 function ok(msg) { console.log(`${c.green}✓${c.reset} ${msg}`); }
 function info(msg) { console.log(`${c.blue}ℹ${c.reset} ${msg}`); }
+
+const args = process.argv.slice(2);
+
+// --help
+if (args.includes("--help") || args.includes("-h")) {
+  console.log(`
+${c.bold}design-system-factory${c.reset} — AI 原生设计系统工厂
+
+${c.bold}用法:${c.reset}
+  npx design-system-factory              安装全部 (skills + 模板 + 预览)
+  npx design-system-factory --templates  仅复制设计模板
+  npx design-system-factory --dir <path> 模板安装到指定目录 (默认 ~/.claude/)
+  npx design-system-factory --preview    仅启动预览服务器 (http://localhost:65000)
+
+${c.bold}安装目标:${c.reset}
+  Skills        ~/.claude/skills/            (始终)
+  设计模板       ~/.claude/design-templates/  (默认，--dir 可覆盖)
+  预览项目       /tmp/design-preview/         (始终)
+`);
+  process.exit(0);
+}
+
+const onlyTemplates = args.includes("--templates");
+const onlyPreview = args.includes("--preview");
+const dirIndex = args.indexOf("--dir");
+const CLAUDE_DIR = join(homedir(), ".claude");
+const targetDir = dirIndex >= 0 ? args[dirIndex + 1] : CLAUDE_DIR;
 
 // ── Main ──
 function main() {
